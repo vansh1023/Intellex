@@ -26,6 +26,10 @@ app.get('/health', (req, res) => {
 
 
 
+import authRoutes from './routes/auth.routes.js';
 
 
 
+
+
+app.use('/api/auth', authRoutes)
