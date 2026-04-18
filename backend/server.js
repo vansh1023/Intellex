@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import { app } from './src/app.js';
 import { connectDB } from './src/config/database.js';
+import { testAi } from './src/services/ai.service.js';
 
 dotenv.config();
 
@@ -8,6 +9,9 @@ dotenv.config();
 
 // connect to MongoDB
 connectDB();
+
+
+testAi()
 
 
 
