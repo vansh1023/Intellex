@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { getMeController, loginUserController, registerUserController, verifyEmail } from '../controllers/auth.controller.js'
+import { getMeController, loginUserController, registerUserController, resendVerification, verifyEmail } from '../controllers/auth.controller.js'
 import { loginValidator, registerValidator } from '../validators/auth.validator.js';
 import { authUser } from '../middlewares/auth.middleware.js';
 
@@ -17,3 +17,6 @@ authRouter.get('/verify-email', verifyEmail)
 
 
 authRouter.get('/get-me', authUser, getMeController)
+
+
+authRouter.post('/resend-verification', resendVerification)

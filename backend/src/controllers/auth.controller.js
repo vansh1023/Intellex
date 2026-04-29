@@ -32,7 +32,9 @@ export async function registerUserController(req, res) {
 
         const emailVerificationToken = jwt.sign({
             email: user.email
-        }, process.env.JWT_SECRET)
+        }, process.env.JWT_SECRET, { 
+            expiresIn: "30m"
+         })
 
         await sendEmail({
             to: email,
@@ -142,6 +144,17 @@ export async function verifyEmail(){
         }
 
 
+        if (user.verified) {
+            const html = 
+            ` <h1> Email is Already verified </h1>
+              <p> You can now log in to your account. </p>
+              <a href="http://localhost:3000/login" > Go to Login </a>
+            `
+
+            return res.send(html)
+        }
+
+
         user.verified = true
 
         await user.save()
@@ -189,3 +202,49 @@ export async function getMeController(req, res){
     })
 
 }
+
+
+
+
+
+export const resendVerification = async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        if (user.verified) {
+            return res.status(400).json({ message: "Already verified" });
+        }
+
+
+        const emailVerificationToken = jwt.sign({
+            email: email
+        }, process.env.JWT_SECRET, { 
+            expiresIn: "10m"
+         })
+
+        await sendEmail({
+            to: email,
+            subject: 'Welcome to Intellex',
+            html: ` <h1>Welcome, ${username}!</h1>
+                    <p>Thank you for registering at our app. We're excited to have you on board!</p>
+                    <p>Please verify your email by clicking the button below:</p>
+                    <a href="http://localhost:3000/api/auth/verify-email?token=${emailVerificationToken}" > Verify Email </a>
+                    <p>If you didn't create an account, you can ignore this email.</p>
+                    <p> Best Regards, <br /> The Intellex Team </p>
+                `
+
+        })
+        
+
+        res.json({ message: "Verification email sent again" });
+
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
