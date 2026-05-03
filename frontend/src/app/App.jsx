@@ -1,18 +1,18 @@
 import React, { useEffect } from 'react'
 import { RouterProvider } from 'react-router'
 import { router } from './app.routes'
-import { useAuth } from '../features/auth/hook/useAuth'
+import { useAuth } from '../features/auth/hook/useAuth.js'
 
 const App = () => {
 
-  const auth = useAuth()
+  const { handleGetMe } = useAuth()
 
-  useEffect(async () => {
-    const fetUserDetails = async () => {
-      await auth.handleGetMe()
+  useEffect(() => {
+    const fetchUserDetails = async () => {
+      await handleGetMe()
     }
 
-    fetUserDetails()
+    fetchUserDetails()
   },[])
 
   return (
