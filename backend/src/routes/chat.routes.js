@@ -1,6 +1,6 @@
 import { Router } from 'express'
-import { authUser } from '../middlewares/auth.middleware'
-import { deleteChat, deleteMessage, getChats, getMessages, sendMessage } from '../controllers/chat.controller'
+import { authUser } from '../middlewares/auth.middleware.js'
+import { deleteChat, deleteMessage, getChats, getMessages, sendMessage } from '../controllers/chat.controller.js'
 
 
 export const chatRouter = Router()

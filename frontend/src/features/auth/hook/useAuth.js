@@ -3,7 +3,7 @@ import { setError, setLoading, setUser } from '../state/auth.slice'
 import { getMe, login, register } from '../service/auth.api'
 
 
-export const useAuth = async () => {
+export const useAuth = () => {
 
     const dispatch = useDispatch()
 

@@ -1,4 +1,6 @@
 import nodemailer from 'nodemailer'
+import dotenv from 'dotenv';
+dotenv.config();
 
 export const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -22,17 +24,16 @@ transporter.verify((error, success) => {
 
 
 // Function to send email
-export async function sendEmail({ to, subject, html, text }){
+export async function sendEmail({ to, subject, html}){
   try {
 
     const mailOptions = {
         from: process.env.GOOGLE_USER,
-        to,
-        subject,
-        html,
-        text
+        to: to,
+        subject: subject,
+        html: html
     }
-    const details = await transporter.sendMail({ mailOptions });
+    const details = await transporter.sendMail(mailOptions);
 
     console.log('Message sent: %s', details);
     // console.log('Preview URL: %s', nodemailer.getTestMessageUrl(info));

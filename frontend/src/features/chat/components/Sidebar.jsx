@@ -3,6 +3,7 @@ import {
   Home, Compass, History, Bookmark, Settings, Plus, Mic, Send, Bell, Zap, Menu, Pencil, FileText, RefreshCw, Code2,
   MessageSquare, ChevronRight,
 } from "lucide-react";
+import { useSelector } from 'react-redux'
 
 const navItems = [
   { icon: Home, label: "Home", active: true },
@@ -21,6 +22,9 @@ const recentChats = [
 ];
 
 const Sidebar = () => {
+
+    const chats = useSelector((state) => state.chat.chats)
+    
 
     const [activeNav, setActiveNav] = useState("Home");
 

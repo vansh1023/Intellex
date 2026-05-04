@@ -16,10 +16,10 @@ export const router = createBrowserRouter([
     {
         path: '/',
         element: (
-        //   <Protected>
-        //     <Layout />
-        //   </Protected>
+          <Protected>
             <Layout />
+          </Protected>
+            // <Layout />
         ),
         children: [
             {

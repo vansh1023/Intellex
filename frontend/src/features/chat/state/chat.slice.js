@@ -6,7 +6,7 @@ const chatSlice = createSlice({
     initialState: {
         chats: {},
         currentChatId: null,
-        isLoading: false,
+        loading: false,
         error: null
     },
     reducers: {
@@ -16,7 +16,7 @@ const chatSlice = createSlice({
         setCurrentChatId: (state, action) => {
             state.currentChatId = action.payload
         },
-        setIsLoading: (state, action) => {
+        setLoading: (state, action) => {
             state.isLoading = action.payload
         },
         setError: (state, action) => {
@@ -26,5 +26,5 @@ const chatSlice = createSlice({
 })
 
 
-export const { setChats, setCurrentChatId, setIsLoading, setError } = chatSlice.actions
+export const { setChats, setCurrentChatId, setLoading, setError } = chatSlice.actions
 export default chatSlice.reducer

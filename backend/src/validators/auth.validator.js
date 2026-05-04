@@ -41,12 +41,7 @@ export const registerValidator = [
     .withMessage('Password must be 8-128 characters long')
     .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/)
     .withMessage('Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character (!@#$%^&*)'),
-
-  body('confirmPassword')
-    .notEmpty()
-    .withMessage('Password confirmation is required')
-    .custom((value, { req }) => value === req.body.password)
-    .withMessage('Passwords do not match'),
+    
 
   validate
 ];

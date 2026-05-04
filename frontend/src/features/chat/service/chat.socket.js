@@ -1,6 +1,6 @@
 import { io } from 'socket.io-client'
 
-export const initializeSocketConnection = () => {
+const initializeSocketConnection = () => {
     const socket = io("http://localhost:3000", {
         withCredentials: true
     })
@@ -9,3 +9,5 @@ export const initializeSocketConnection = () => {
         console.log("connected to Socket.Io server")
     })
 }
+
+export default initializeSocketConnection

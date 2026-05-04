@@ -3,11 +3,26 @@ import {
   Home, Compass, History, Bookmark, Settings, Plus, Mic, Send, Bell, Zap, Menu, Pencil, FileText, RefreshCw, Code2,
   MessageSquare, ChevronRight,
 } from "lucide-react";
+import { useChat } from '../hook/useChat';
 
 const InputBox = () => {
 
+    const { handleSendMessage } = useChat()
+
     const [query, setQuery] = useState("");
     const [focused, setFocused] = useState(false);
+
+    const handleSubmit = async (e) => {
+      e.preventDefault()
+
+      const trimmedMessage = query.trim()
+      if(!trimmedMessage){
+        return
+      }
+
+      // handleSendMessage({ message: trimmedMessage, chatId:  })
+      setQuery('')
+    }
 
   return (
     <div className="w-full max-w-2xl mb-5">
@@ -34,41 +49,44 @@ const InputBox = () => {
                 }}
               />
 
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setFocused(false)}
-                placeholder="Ask Intellex anything..."
-                className="flex-1 bg-transparent py-5 pl-6 pr-4 text-base outline-none placeholder:transition-colors"
-                style={{
-                  color: "rgba(255,255,255,0.85)",
-                  caretColor: "#34d399",
-                  fontSize: "15px",
-                  letterSpacing: "-0.01em",
-                }}
-              />
-
-              <div className="flex items-center gap-2 pr-3">
-                <button
-                  className="flex items-center justify-center w-9 h-9 rounded-xl transition-all duration-200 hover:bg-white/5"
-                >
-                  <Mic size={17} style={{ color: "rgba(255,255,255,0.35)" }} />
-                </button>
-                <button
-                  className="flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95"
+              <form onSubmit={handleSubmit} className='flex items-center w-full'>
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onFocus={() => setFocused(true)}
+                  onBlur={() => setFocused(false)}
+                  placeholder="Ask Intellex anything..."
+                  className="flex-1 bg-transparent py-5 pl-6 pr-4 text-base outline-none placeholder:transition-colors"
                   style={{
-                    background: query
-                      ? "linear-gradient(135deg, #10b981, #059669)"
-                      : "rgba(16,185,129,0.15)",
-                    boxShadow: query ? "0 0 16px rgba(16,185,129,0.4)" : "none",
-                    border: query ? "none" : "1px solid rgba(16,185,129,0.2)",
+                    color: "rgba(255,255,255,0.85)",
+                    caretColor: "#34d399",
+                    fontSize: "15px",
+                    letterSpacing: "-0.01em",
                   }}
-                >
-                  <Send size={15} style={{ color: query ? "#fff" : "rgba(52,211,153,0.5)" }} />
-                </button>
-              </div>
+                />
+
+                <div className="flex items-center gap-2 pr-3">
+                  <button
+                    className="flex items-center justify-center w-9 h-9 rounded-xl transition-all duration-200 hover:bg-white/5"
+                  >
+                    <Mic size={17} style={{ color: "rgba(255,255,255,0.35)" }} />
+                  </button>
+                  <button
+                    type='submit'
+                    className="flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 hover:scale-105 active:scale-95"
+                    style={{
+                      background: query
+                        ? "linear-gradient(135deg, #10b981, #059669)"
+                        : "rgba(16,185,129,0.15)",
+                      boxShadow: query ? "0 0 16px rgba(16,185,129,0.4)" : "none",
+                      border: query ? "none" : "1px solid rgba(16,185,129,0.2)",
+                    }}
+                  >
+                    <Send size={15} style={{ color: query ? "#fff" : "rgba(52,211,153,0.5)" }} />
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
   )

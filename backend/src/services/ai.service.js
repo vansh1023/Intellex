@@ -1,6 +1,10 @@
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { ChatMistralAI } from "@langchain/mistralai"
 import { AIMessage, HumanMessage, SystemMessage } from 'langchain'
+import dotenv from 'dotenv'
+
+
+dotenv.config()
 
 const geminiModel = new ChatGoogleGenerativeAI({
   model: "gemini-2.5-flash-lite",

@@ -37,7 +37,7 @@ export async function registerUserController(req, res) {
          })
 
         await sendEmail({
-            to: email,
+            to: user.email,
             subject: 'Welcome to Intellex',
             html: ` <h1>Welcome, ${username}!</h1>
                     <p>Thank you for registering at our app. We're excited to have you on board!</p>
@@ -71,7 +71,7 @@ export async function loginUserController(req, res){
 
     const { email, password } = req.body
 
-    const user = await userModel.findOne({ email })
+    const user = await userModel.findOne({ email }).select('+password')
 
     if(!user){
         return res.status(401).json({
@@ -125,7 +125,7 @@ export async function loginUserController(req, res){
 
 
 
-export async function verifyEmail(){
+export async function verifyEmail(req, res){
 
     try {
         
@@ -148,7 +148,7 @@ export async function verifyEmail(){
             const html = 
             ` <h1> Email is Already verified </h1>
               <p> You can now log in to your account. </p>
-              <a href="http://localhost:3000/login" > Go to Login </a>
+              <a href="http://localhost:5173/login" > Go to Login </a>
             `
 
             return res.send(html)
@@ -162,7 +162,7 @@ export async function verifyEmail(){
         const html = 
         ` <h1> Email Verified Successfully </h1>
           <p> Your email has beed verified. You can now log in to your account. </p>
-          <a href="http://localhost:3000/login" > Go to Login </a>
+          <a href="http://localhost:5173/login" > Go to Login </a>
         `
 
         res.send(html)

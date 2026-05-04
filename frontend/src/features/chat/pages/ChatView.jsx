@@ -1,9 +1,12 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 import InputBox from "../components/InputBox";
+import { useSelector } from "react-redux";
 
 export default function ChatView() {
   const { chatId } = useParams();
+
+  const chats = useSelector((state) => state.chat.chats)
 
   const [messages, setMessages] = useState([
     {
@@ -17,13 +20,14 @@ export default function ChatView() {
     },
   ]);
 
+
   return (
     <div className="flex flex-col h-full relative">
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
 
-        {messages.map((msg, index) => (
+        {chats[chatId].map((msg, index) => (
           <div
             key={index}
             className={`flex ${
