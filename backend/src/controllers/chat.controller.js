@@ -7,9 +7,11 @@ export async function sendMessage(req, res){
 
     const { message, chatId } = req.body
 
+    let title, chat;
+
     if(!chatId){
-        const title = await generateChatTitle(message)
-        const chat = await chatModel.create({
+        title = await generateChatTitle(message)
+        chat = await chatModel.create({
             user: req.user.id,
             title
         })

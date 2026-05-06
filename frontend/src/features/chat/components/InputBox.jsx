@@ -4,13 +4,18 @@ import {
   MessageSquare, ChevronRight,
 } from "lucide-react";
 import { useChat } from '../hook/useChat';
+import { useNavigate } from 'react-router';
 
-const InputBox = () => {
+const InputBox = ({ chatId = null }) => {
 
     const { handleSendMessage } = useChat()
 
     const [query, setQuery] = useState("");
     const [focused, setFocused] = useState(false);
+
+    const navigate = useNavigate()
+
+
 
     const handleSubmit = async (e) => {
       e.preventDefault()
@@ -20,7 +25,13 @@ const InputBox = () => {
         return
       }
 
-      // handleSendMessage({ message: trimmedMessage, chatId:  })
+      const data = await handleSendMessage({ message: trimmedMessage, chatId: chatId })
+      console.log(data)
+
+      if(!chatId){
+        navigate(`/chat/${data.chat._id}`)
+      }
+
       setQuery('')
     }
 
